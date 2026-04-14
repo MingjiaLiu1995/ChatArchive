@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 260px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #1a1a1a;
+      background: #fff;
+    }
+    .header {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .body {
+      padding: 14px 16px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .label { color: #666; flex-shrink: 0; margin-right: 8px; }
+    .value {
+      color: #111;
+      font-weight: 500;
+      text-align: right;
+      word-break: break-all;
+    }
+    .divider { border: none; border-top: 1px solid #eee; margin: 10px 0; }
+    #btn-save {
+      width: 100%;
+      padding: 10px;
+      background: #1a1a2e;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    #btn-save:hover { background: #2d2d5e; }
+    #btn-save:disabled { background: #aaa; cursor: not-allowed; }
+    .status-line {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #555;
+      text-align: center;
+      min-height: 18px;
+    }
+    .status-line.error { color: #c0392b; }
+    .status-line.success { color: #27ae60; }
+    .unsupported {
+      padding: 20px 16px;
+      text-align: center;
+      color: #888;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    💬 ChatArchive
+  </div>
+
+  <div id="main-body" class="body" style="display:none">
+    <div class="row">
+      <span class="label">Platform</span>
+      <span class="value" id="info-platform">—</span>
+    </div>
+    <div class="row">
+      <span class="label">Title</span>
+      <span class="value" id="info-title">—</span>
+    </div>
+    <div class="row">
+      <span class="label">Messages</span>
+      <span class="value" id="info-count">—</span>
+    </div>
+    <hr class="divider" />
+    <button id="btn-save">Save / Update</button>
+    <div class="status-line" id="status-line"></div>
+    <div class="status-line" id="last-saved" style="color:#888"></div>
+  </div>
+
+  <div id="unsupported" class="unsupported" style="display:none">
+    This page is not a supported<br/>AI chat platform.
+    <br/><br/>
+    <span style="font-size:11px">Supported: Claude · ChatGPT · Gemini · Doubao · DeepSeek</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Saved conversations — keep local only
+data/
+
+# Internal docs
+PRD.md
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# macOS
+.DS_Store
